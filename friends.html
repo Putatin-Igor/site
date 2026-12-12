@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Друзья</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <button type="button" id="theme-toggle" class="btn btn-secondary">Тёмная тема</button>
+        <div id="site-logo">Сайт-визитка</div>
+        <h1>Мои друзья</h1>
+        <p>Люди, с которыми мы разделяем общие интересы и проекты</p>
+    </header>
+
+    <nav aria-label="Основная навигация">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="burger-btn">
+            <span>Навигация по сайту</span>
+            <span class="burger-icon"></span>
+        </label>
+        <ul class="nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html">Обо мне</a></li>
+            <li><a href="friends.html" class="active">Друзья</a></li>
+            <li><a href="hobbies.html">Увлечения</a></li>
+            <li><a href="group.html">Группа</a></li>
+            <li><a href="sps.html">Безопасность СПС</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <button type="button" id="add-friend-btn" class="btn">Добавить друга</button>
+        <div id="friend-form-box" class="hidden form-actions">
+            <input type="text" id="friend-name-input" placeholder="Имя и фамилия">
+            <button type="button" id="save-friend-btn" class="btn btn-secondary">Сохранить</button>
+        </div>
+        <ul id="friends-list"><li>Владимир Москвитин</li></ul>
+        <section>
+            <h2>Навигация по странице</h2>
+            <ul class="page-toc">
+                <li><a href="#section1">Карточки друзей</a></li>
+                <li><a href="#section-contacts">Таблица контактов</a></li>
+                <li><a href="#section2">Краткое описание</a></li>
+            </ul>
+            <p>У меня есть несколько хороших друзей, с которыми мы вместе учимся, программируем и отдыхаем.</p>
+        </section>
+
+        <section>
+            <h2 id="section1">Список друзей</h2>
+            <div class="cards-grid">
+                <article class="card">
+                    <div>
+                        <h3>Алексей</h3>
+                        <img src="scrinshot/marta.jpg" alt="Аватарка Алексея">
+                        <ul>
+                            <li>Программирование</li>
+                            <li>Компьютерные игры</li>
+                            <li>Езда на велосипеде</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3>Роман</h3>
+                        <img src="scrinshot/346832011051018.jpg" alt="Аватарка Романа">
+                        <ul>
+                            <li>Спорт</li>
+                            <li>Учёба</li>
+                            <li>Чтение</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3>Анатолий</h3>
+                        <img src="scrinshot/svarshchik-1.jpg" alt="Аватарка Анатолия">
+                        <ul>
+                            <li>Компьютерные игры</li>
+                            <li>Учёба</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="section-contacts">
+            <h2>Контактный справочник друзей</h2>
+            <table class="styled-table responsive-table">
+                <caption>Контактные данные и общие интересы друзей</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Имя</th>
+                        <th scope="col">Телефон</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Общее занятие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Имя">Алексей</td>
+                        <td data-label="Телефон"><a href="tel:+79881012233">+7 (988) 101-22-33</a></td>
+                        <td data-label="Email"><a href="mailto:alexey.dev@example.ru">alexey.dev@example.ru</a></td>
+                        <td data-label="Общее занятие">Алгоритмы и велопрогулки</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Имя">Роман</td>
+                        <td data-label="Телефон"><a href="tel:+79882023344">+7 (988) 202-33-44</a></td>
+                        <td data-label="Email"><a href="mailto:roman.sport@example.ru">roman.sport@example.ru</a></td>
+                        <td data-label="Общее занятие">Подготовка к семинарам</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Имя">Анатолий</td>
+                        <td data-label="Телефон"><a href="tel:+79883034455">+7 (988) 303-44-55</a></td>
+                        <td data-label="Email"><a href="mailto:anatoly.game@example.ru">anatoly.game@example.ru</a></td>
+                        <td data-label="Общее занятие">Кооперативные стратегии</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td data-label="Сводка" colspan="3">Всего контактов в справочнике: 3</td>
+                        <td data-label="Количество">3 человека</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+    </main>
+
+    <aside>
+        <h2 id="section2">Краткое описание</h2>
+        <dl>
+            <dt>Алексей</dt>
+            <dd>Интересуется программированием, компьютерными играми и ездой на велосипеде.</dd>
+
+            <dt>Роман</dt>
+            <dd>Любит спорт, учёбу и чтение.</dd>
+
+            <dt>Анатолий</dt>
+            <dd>Интересуется компьютерными играми и учёбой.</dd>
+        </dl>
+    </aside>
+
+    <footer>
+        <p id="footer-clock"></p>
+        <p><a href="index.html">Вернуться на главную страницу</a></p>
+    </footer>
+    <script src="script.js"></script> перед </body>
+</body>
+</html>

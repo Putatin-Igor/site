@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя группа</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <button type="button" id="theme-toggle" class="btn btn-secondary">Тёмная тема</button>
+        <div id="site-logo">Сайт-визитка</div>
+        <h1>Моя учебная группа</h1>
+        <p>ПИЖ-б-0-26-2 — Программная инженерия (ИСПС)</p>
+    </header>
+
+    <nav aria-label="Основная навигация">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="burger-btn">
+            <span>Навигация по сайту</span>
+            <span class="burger-icon"></span>
+        </label>
+        <ul class="nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html">Обо мне</a></li>
+            <li><a href="friends.html">Друзья</a></li>
+            <li><a href="hobbies.html">Увлечения</a></li>
+            <li><a href="group.html" class="active">Группа</a></li>
+            <li><a href="sps.html">Безопасность СПС</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Навигация по странице</h2>
+            <ul class="page-toc">
+                <li><a href="#section1">Студенты группы</a></li>
+                <li><a href="#section2">Учебное расписание</a></li>
+                <li><a href="#section3">Дисциплины</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="section1">Студенты группы</h2>
+            <div class="table-scroll">
+                <table id="students-table" class="styled-table">
+                    <caption>Состав учебной группы ПИЖ-б-0-26-2</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">ФИО</th>
+                            <th scope="col">Интересы</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Путятин Игорь Николаевич</td>
+                            <td>C++, алгоритмы, разработка игр</td>
+                        </tr>
+                        <tr>
+                            <td>Алексей Панюков</td>
+                            <td>Программирование, математика</td>
+                        </tr>
+                        <tr>
+                            <td>Владимир Москвитин</td>
+                            <td>Программирование, физика</td>
+                        </tr>
+                        <tr>
+                            <td>Максим Павлючков</td>
+                            <td>Математика, информатика</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="section2">Учебное расписание</h2>
+            <div class="form-actions">
+                <button type="button" id="schedule-toggle" class="btn btn-secondary">Скрыть расписание</button>
+            </div>
+            <div class="table-scroll">
+                <table id="schedule-table" class="styled-table">
+                    <caption>Учебное расписание на неделю</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">День недели</th>
+                            <th scope="col">Пара</th>
+                            <th scope="col">Дисциплина</th>
+                            <th scope="col">Аудитория</th>
+                            <th scope="col">Формат</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="group-cell">Понедельник</td>
+                            <td>3 пара</td>
+                            <td>Английский язык</td>
+                            <td>9-413</td>
+                            <td>Практическое занятие</td>
+                        </tr>
+                        <tr>
+                            <td class="group-cell">Понедельник</td>
+                            <td>4 пара</td>
+                            <td>Информационные технологии и программирование</td>
+                            <td>9-326</td>
+                            <td>Лабораторная работа</td>
+                        </tr>
+                        <tr>
+                            <td class="group-cell">Понедельник</td>
+                            <td>7 пара</td>
+                            <td>Введение в DevOps</td>
+                            <td>ВКС</td>
+                            <td>Лабораторная работа</td>
+                        </tr>
+                        <tr>
+                            <td class="group-cell">Вторник</td>
+                            <td>3 пара</td>
+                            <td>Введение в математический анализ</td>
+                            <td>9-102</td>
+                            <td>Лекция</td>
+                        </tr>
+                        <tr>
+                            <td class="group-cell">Вторник</td>
+                            <td>4 пара</td>
+                            <td>История России</td>
+                            <td>9-2А</td>
+                            <td>Лекция</td>
+                        </tr>
+                        <tr>
+                            <td class="group-cell">Среда</td>
+                            <td>4 пара</td>
+                            <td>Введение в программирование и алгоритмы</td>
+                            <td>9-314</td>
+                            <td>Лабораторная работа</td>
+                        </tr>
+                        <tr>
+                            <td class="group-cell">Среда</td>
+                            <td>5 пара</td>
+                            <td>История России</td>
+                            <td>9-519А</td>
+                            <td>Практическое занятие</td>
+                        </tr>
+                        <tr>
+                            <td class="group-cell">Четверг</td>
+                            <td>1 пара</td>
+                            <td>Алгебра</td>
+                            <td>9-502</td>
+                            <td>Практическое занятие</td>
+                        </tr>
+                        <tr>
+                            <td class="group-cell">Четверг</td>
+                            <td>2 пара</td>
+                            <td>Введение в математический анализ</td>
+                            <td>9-519</td>
+                            <td>Лабораторная работа</td>
+                        </tr>
+                        <tr>
+                            <td class="group-cell">Четверг</td>
+                            <td>3 пара</td>
+                            <td>Алгебра</td>
+                            <td>9-519</td>
+                            <td>Практическое занятие</td>
+                        </tr>
+                        <tr>
+                            <td class="group-cell">Пятница</td>
+                            <td>6 пара</td>
+                            <td>Введение в DevOps</td>
+                            <td>ВКС</td>
+                            <td>Лекция</td>
+                        </tr>
+                        <tr>
+                            <td class="group-cell">Пятница</td>
+                            <td>7 пара</td>
+                            <td>Введение в DevOps</td>
+                            <td>ВКС</td>
+                            <td>Лекция</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4">Всего занятий за неделю:</td>
+                            <td>12 занятий (24 акад. ч.)</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="section3">Дисциплины</h2>
+            <ol>
+                <li>Алгебра</li>
+                <li>Английский язык</li>
+                <li>Введение в DevOps</li>
+                <li>Введение в математический анализ</li>
+                <li>Введение в программирование и алгоритмы</li>
+                <li>Введение во frontend-разработку</li>
+                <li>Информационные технологии и программирование</li>
+                <li>История России</li>
+            </ol>
+        </section>
+    </main>
+
+    <aside>
+        <p>
+            Я учусь в университете в группе
+            <strong>ПИЖ-б-0-26-2</strong>.
+            Мы вместе посещаем занятия, выполняем лабораторные
+            работы и изучаем различные дисциплины.
+        </p>
+    </aside>
+
+    <footer>
+        <p><a href="index.html">Вернуться на главную страницу</a></p>
+        <p id="footer-clock">Текущее время: --:--:--</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

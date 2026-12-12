@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Увлечения</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <button type="button" id="theme-toggle" class="btn btn-secondary">Тёмная тема</button>
+        <div id="site-logo">Сайт-визитка</div>
+        <h1>Мои увлечения</h1>
+        <p>Занятия в свободное время, развитие и отдых</p>
+    </header>
+
+    <nav aria-label="Основная навигация">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="burger-btn">
+            <span>Навигация по сайту</span>
+            <span class="burger-icon"></span>
+        </label>
+        <ul class="nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html">Обо мне</a></li>
+            <li><a href="friends.html">Друзья</a></li>
+            <li><a href="hobbies.html" class="active">Увлечения</a></li>
+            <li><a href="group.html">Группа</a></li>
+            <li><a href="sps.html">Безопасность СПС</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Галерея, список задач и карта</h2>
+            <img id="gallery-main" class="hero-img" src="https://picsum.photos/seed/cpp/600/360" alt="C++">
+            <div class="gallery-thumbs">
+                <img class="gallery-thumb active" src="https://picsum.photos/seed/cpp/600/360" alt="C++">
+                <img class="gallery-thumb" src="https://picsum.photos/seed/gamedev/600/360" alt="Gamedev">
+                <img class="gallery-thumb" src="https://picsum.photos/seed/history/600/360" alt="История">
+            </div>
+            <div class="form-actions">
+                <input type="text" id="todo-input" placeholder="Новая задача">
+                <button type="button" id="todo-add-btn" class="btn">Добавить</button>
+            </div>
+            <ul id="todo-list" class="todo-list"></ul>
+            <div id="interactive-map" class="interactive-map">
+                <div id="map-marker" class="map-marker hidden"></div>
+            </div>
+            <p id="map-coords">Кликните по области карты, чтобы поставить метку.</p>
+        </section>
+        <section>
+            <h2>Навигация по странице</h2>
+            <ul class="page-toc">
+                <li><a href="#section1">Карточки увлечений</a></li>
+                <li><a href="#section-table">Рейтинг хобби</a></li>
+                <li><a href="#section2">Описание увлечений</a></li>
+                <li><a href="#section3">Интересный факт</a></li>
+            </ul>
+            <p>
+                У меня есть несколько увлечений, которым я посвящаю
+                своё свободное время. Они помогают мне отдыхать
+                и одновременно узнавать что-то новое.
+            </p>
+        </section>
+
+        <section>
+            <h2 id="section1">Мои основные увлечения</h2>
+            <div class="cards-grid">
+                <article class="card">
+                    <div>
+                        <h3>Программирование</h3>
+                        <img src="scrinshot/t12ntdgx615m91wc4ay47czeevfjbo8j.jpg" alt="Программист">
+                        <ul>
+                            <li>Изучение C++</li>
+                            <li>Решение задач</li>
+                            <li>Создание программ</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3>Создание компьютерных игр</h3>
+                        <img src="scrinshot/chto-iz-sebya-predst.jpg.jpg" alt="Геймдизайнер">
+                        <ul>
+                            <li>Изучение игровых движков</li>
+                            <li>Создание игровых механик</li>
+                            <li>Изучение разработки игр</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3>Компьютерные игры</h3>
+                        <img src="scrinshot/images.jpg" alt="Геймер">
+                        <ul>
+                            <li>Сюжетные игры</li>
+                            <li>Стратегии</li>
+                            <li>Приключенческие игры</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3>Просмотр фильмов</h3>
+                        <img src="scrinshot/assortment-cinema-elements-red-background-with-copy-space_23-2148457848.jpg" alt="Декорации">
+                        <ul>
+                            <li>Фантастика</li>
+                            <li>Приключения</li>
+                            <li>Детективы</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="section-table">
+            <h2>Сводная таблица увлечений и приоритетов</h2>
+            <div class="table-scroll">
+                <table class="styled-table">
+                    <caption>Классификация увлечений по направлениям с оценкой вовлечённости</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Категория</th>
+                            <th scope="col">Название хобби</th>
+                            <th scope="col">Описание деятельности</th>
+                            <th scope="col">Оценка (из 10)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="group-cell" rowspan="2">IT и разработка</td>
+                            <td>Программирование на C++</td>
+                            <td>Решение алгоритмических задач и создание консольных утилит</td>
+                            <td><span class="status-badge status-normal">10 / 10</span></td>
+                        </tr>
+                        <tr>
+                            <td>Разработка игр (GameDev)</td>
+                            <td>Изучение игровых движков и проектирование игровых механик</td>
+                            <td><span class="status-badge status-normal">9 / 10</span></td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <td class="group-cell" rowspan="2">Медиа и досуг</td>
+                            <td>Компьютерные игры</td>
+                            <td>Глобальные стратегии (HOI4) и сюжетные RPG-приключения</td>
+                            <td><span class="status-badge status-normal">9 / 10</span></td>
+                        </tr>
+                        <tr>
+                            <td>Кинематограф</td>
+                            <td>Научная фантастика, детективы и классические кинотрилогии</td>
+                            <td><span class="status-badge status-warn">8 / 10</span></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Средняя оценка вовлечённости по всем направлениям:</td>
+                            <td>9.0 / 10</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="section2">Описание увлечений</h2>
+            <dl>
+                <dt>Программирование</dt>
+                <dd>
+                    Помогает развивать логическое мышление
+                    и создавать собственные программы.
+                </dd>
+
+                <dt>Создание игр</dt>
+                <dd>
+                    Позволяет применять знания программирования
+                    для разработки игровых проектов.
+                </dd>
+
+                <dt>Компьютерные игры</dt>
+                <dd>
+                    Помогают отдыхать и знакомиться с интересными историями.
+                </dd>
+            </dl>
+        </section>
+    </main>
+
+    <aside>
+        <h2 id="section3">Интересный факт обо мне</h2>
+        <p>Мои самые любимые трилогии фильмов — «Властелин колец» и «Крёстный отец».</p>
+    </aside>
+
+    <footer>
+        <p id="footer-clock"></p>
+        <p><a href="index.html">Вернуться на главную страницу</a></p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

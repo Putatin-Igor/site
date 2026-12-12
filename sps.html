@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИБ сложных систем: маршрутизация, аутентификация и KMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <button type="button" id="theme-toggle" class="btn btn-secondary">Тёмная тема</button>
+        <div id="site-logo">SEC-ARCH // SPS</div>
+        <h1>Информационная безопасность сложных программных систем</h1>
+        <p>Защищённая маршрутизация, федеративная аутентификация и централизованное управление ключами доступа</p>
+    </header>
+
+    <nav aria-label="Основная навигация">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="burger-btn">
+            <span>Навигация по сайту</span>
+            <span class="burger-icon"></span>
+        </label>
+        <ul class="nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html">Обо мне</a></li>
+            <li><a href="friends.html">Друзья</a></li>
+            <li><a href="hobbies.html">Увлечения</a></li>
+            <li><a href="group.html">Группа</a></li>
+            <li><a href="sps.html" class="active">Безопасность СПС</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Навигация и бегущая строка событий ИБ -->
+        <section>
+            <h2>Навигация по архитектуре СПС</h2>
+            <ul class="page-toc">
+                <li><a href="#architecture">1. Архитектура и потоки данных</a></li>
+                <li><a href="#registry">2. Реестр компонентов</a></li>
+                <li><a href="#interfaces">3. Матрица интерфейсов</a></li>
+                <li><a href="#config-form">4. Форма конфигурирования</a></li>
+                <li><a href="#telemetry">5. Мониторинг телеметрии</a></li>
+            </ul>
+            <div class="status-ticker" aria-label="Лента событий безопасности" style="margin-top: 0.9rem;">
+                <span class="crypto-spinner" aria-hidden="true"></span>
+                <div class="ticker-viewport">
+                    <div class="ticker-track">
+                        <span>[OK] mTLS Strict активен (Envoy / Istio)</span>
+                        <span>[WARN] Срок сертификата edge-gw-02: 12 дн.</span>
+                        <span>[ALARM] HSM-02: температура 87.5 °C</span>
+                        <span>[OK] Vault KMS: ротация секретов выполнена</span>
+                        <span>[OK] mTLS Strict активен (Envoy / Istio)</span>
+                        <span>[WARN] Срок сертификата edge-gw-02: 12 дн.</span>
+                        <span>[ALARM] HSM-02: температура 87.5 °C</span>
+                        <span>[OK] Vault KMS: ротация секретов выполнена</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция 1: Архитектурный контекст, 3D-слои и анимированная схема потоков данных -->
+        <section id="architecture" class="sec-architecture">
+            <h2>1. Архитектурный контекст и модель нулевого доверия</h2>
+            <div class="two-col-grid">
+                <div class="col-text">
+                    <p>
+                        В современных распределённых и микросервисных архитектурах классическая защита периметра перестаёт быть эффективной. Компрометация одного внутреннего узла способна привести к горизонтальному перемещению злоумышленника по всей сети.
+                    </p>
+                    <p>
+                        Для нивелирования угроз внедряется концепция <span class="tech-term">Zero Trust Architecture</span> (архитектура нулевого доверия), при которой каждый сетевой запрос внутри кластера обязан проходить <span class="important">взаимную аутентификацию</span>, авторизацию и шифрование независимо от его источника.
+                    </p>
+                </div>
+                <div class="col-media">
+                    <picture>
+                        <source srcset="https://picsum.photos/seed/secarch/900/540" media="(min-width: 1024px)">
+                        <source srcset="https://picsum.photos/seed/secarch/600/360" media="(min-width: 768px)">
+                        <img src="https://picsum.photos/seed/secarch/400/240" alt="Архитектура нулевого доверия и защищённая маршрутизация">
+                    </picture>
+                </div>
+            </div>
+
+            <div class="arch-layers" aria-label="Слои архитектуры безопасности">
+                <div class="arch-layer">
+                    <span class="arch-layer-title">Слой 1. Edge / WAF</span>
+                    <span>Фильтрация внешнего трафика и защита от DDoS</span>
+                </div>
+                <div class="arch-layer">
+                    <span class="arch-layer-title">Слой 2. API Gateway</span>
+                    <span>Проверка JWT-токенов и OIDC-федерация</span>
+                </div>
+                <div class="arch-layer">
+                    <span class="arch-layer-title">Слой 3. Service Mesh</span>
+                    <span>Межсервисное шифрование mTLS и L7-политики</span>
+                </div>
+                <div class="arch-layer">
+                    <span class="arch-layer-title">Слой 4. KMS / Vault</span>
+                    <span>Динамические секреты и аппаратные модули HSM</span>
+                </div>
+            </div>
+
+            <div class="data-flow-scheme" aria-label="Анимированная схема потоков данных Zero Trust">
+                <div class="flow-node">
+                    <strong>Клиент / WAF</strong>
+                    <span>TLS 1.3</span>
+                </div>
+                <div class="flow-pipe" aria-hidden="true"></div>
+                <div class="flow-node">
+                    <strong>API Gateway</strong>
+                    <span>OIDC / JWT</span>
+                </div>
+                <div class="flow-pipe" aria-hidden="true"></div>
+                <div class="flow-node">
+                    <strong>Service Mesh</strong>
+                    <span>mTLS Strict</span>
+                </div>
+                <div class="flow-pipe" aria-hidden="true"></div>
+                <div class="flow-node">
+                    <strong>KMS / Vault</strong>
+                    <span>Dynamic Keys</span>
+                </div>
+            </div>
+
+            <blockquote>
+                «В сложной распределённой системе внутренняя сеть по умолчанию считается скомпрометированной: доверие не наследуется от IP-адреса, а подтверждается криптографически при каждой транзакции».
+            </blockquote>
+        </section>
+
+        <!-- Секция 2: Реестр компонентов безопасности -->
+        <section id="registry" class="sec-components">
+            <h2>2. Реестр компонентов информационной безопасности</h2>
+            <div class="table-controls">
+                <div class="table-controls-group">
+                    <label for="subsystem-filter">Подсистема:</label>
+                    <select id="subsystem-filter" name="subsystem_filter">
+                        <option value="all" selected>Все подсистемы (3)</option>
+                        <option value="routing">Защищённая маршрутизация</option>
+                        <option value="iam">Аутентификация и IAM</option>
+                        <option value="kms">Управление ключами (KMS)</option>
+                    </select>
+                </div>
+                <div class="table-controls-group">
+                    <label for="criticality-sort">Сортировка:</label>
+                    <select id="criticality-sort" name="criticality_sort">
+                        <option value="layer" selected>По уровню архитектуры</option>
+                        <option value="sla">По уровню доступности (SLA)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-scroll">
+                <table class="styled-table">
+                    <caption>Реестр программных модулей и криптографических подсистем СПС</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Подсистема</th>
+                            <th scope="col">Компонент</th>
+                            <th scope="col">Технологический стек</th>
+                            <th scope="col">Назначение и функции</th>
+                            <th scope="col">SLA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="group-cell" rowspan="2">Защищённая маршрутизация</td>
+                            <td>Ingress Edge Proxy</td>
+                            <td><span class="tech-term">Envoy / WAF</span></td>
+                            <td>Терминация внешнего TLS 1.3 и фильтрация аномалий L7</td>
+                            <td>99.99%</td>
+                        </tr>
+                        <tr>
+                            <td>Mesh Control Plane</td>
+                            <td><span class="tech-term">Istio / SPIFFE</span></td>
+                            <td>Взаимная аутентификация mTLS и ротация X.509-сертификатов</td>
+                            <td>99.99%</td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <td class="group-cell" rowspan="2">Аутентификация и IAM</td>
+                            <td>Identity Provider</td>
+                            <td><span class="tech-term">Keycloak</span></td>
+                            <td>Федерация удостоверений (OIDC, OAuth 2.0), SSO и RBAC</td>
+                            <td>99.95%</td>
+                        </tr>
+                        <tr>
+                            <td>Policy Decision Point</td>
+                            <td><span class="tech-term">Open Policy Agent</span></td>
+                            <td>Динамическая проверка политик доступа ABAC на уровне запросов</td>
+                            <td>99.99%</td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <td class="group-cell">Управление ключами</td>
+                            <td>Secrets &amp; KMS Engine</td>
+                            <td><span class="tech-term">HashiCorp Vault</span></td>
+                            <td>Генерация динамических секретов с TTL и Envelope Encryption</td>
+                            <td>99.99%</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4">Итого критически важных компонентов контура безопасности:</td>
+                            <td>5 модулей</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- Секция 3: Матрица межкомпонентных интерфейсов -->
+        <section id="interfaces" class="sec-stack">
+            <h2>3. Матрица межкомпонентных интерфейсов и протоколов</h2>
+            <div class="table-scroll">
+                <table class="styled-table">
+                    <caption>Матрица взаимодействия модулей защищённого контура СПС</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" rowspan="2">Источник запроса</th>
+                            <th scope="col" colspan="3">Целевой интерфейс и протокол обмена</th>
+                        </tr>
+                        <tr>
+                            <th scope="col">API Gateway</th>
+                            <th scope="col">Микросервис (Mesh)</th>
+                            <th scope="col">Хранилище ключей (KMS)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Внешний клиент</th>
+                            <td>HTTPS / TLS 1.3 + JWT</td>
+                            <td>Запрещено (изоляция периметра)</td>
+                            <td>Запрещено (только внутренняя сеть)</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">API Gateway</th>
+                            <td>—</td>
+                            <td>gRPC / mTLS (SPIFFE ID)</td>
+                            <td>HTTPS / mTLS (проверка ключей подписи)</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Микросервис (Sidecar)</th>
+                            <td>Обратный вызов запрещён</td>
+                            <td>HTTP/2 / mTLS Strict</td>
+                            <td>HTTPS / AppRole Token (Dynamic Secrets)</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4">Примечание: все межсервисные каналы используют шифрование AES-256-GCM и криптографическую идентификацию узлов.</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- Секция 4: Форма конфигурирования параметров подсистемы безопасности и сбора телеметрии -->
+        <section id="config-form" class="sec-architecture">
+            <h2>4. Конфигурирование параметров узла безопасности и телеметрии</h2>
+            <p>Задайте параметры криптографического агента, интервалы ротации ключей и пороги тревог мониторинга.</p>
+
+            <form class="styled-form" action="#" method="post">
+                <fieldset>
+                    <legend>Параметры криптографического узла</legend>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="node-name">Идентификатор узла / Sidecar <span class="req-mark">*</span></label>
+                            <input type="text" id="node-name" name="node_name" pattern="[a-z0-9\-]{3,32}" placeholder="envoy-gateway-01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subsystem-select">Целевая подсистема <span class="req-mark">*</span></label>
+                            <select id="subsystem-select" name="subsystem" required>
+                                <option value="mesh">Service Mesh (mTLS-маршрутизация)</option>
+                                <option value="iam">API Gateway / Keycloak (IAM)</option>
+                                <option value="kms" selected>HashiCorp Vault (KMS / Секреты)</option>
+                                <option value="hsm">Аппаратный модуль безопасности (HSM)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="poll-interval">Период опроса телеметрии (мс) <span class="req-mark">*</span></label>
+                            <input type="number" id="poll-interval" name="poll_interval" min="100" max="60000" step="100" value="1000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cert-ttl">Порог срабатывания / остаток TTL (ч) <span class="req-mark">*</span></label>
+                            <input type="number" id="cert-ttl" name="threshold" min="1" max="720" step="0.5" value="24.0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="trust-level">Уровень строгости политик Zero Trust (1–5)</label>
+                            <input type="range" id="trust-level" name="trust_level" min="1" max="5" value="5">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cipher-suite">Алгоритм шифрования (фиксирован стандартом)</label>
+                            <input type="text" id="cipher-suite" name="cipher_suite" value="TLS_AES_256_GCM_SHA384" disabled>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Режим работы и аудит событий</legend>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label>Режим работы контура безопасности <span class="req-mark">*</span></label>
+                            <div class="choice-list">
+                                <label class="choice-label" for="mode-normal">
+                                    <input type="radio" id="mode-normal" name="mode" value="normal" checked required>
+                                    <span>Нормальный (mTLS Strict)</span>
+                                </label>
+                                <label class="choice-label" for="mode-debug">
+                                    <input type="radio" id="mode-debug" name="mode" value="debug">
+                                    <span>Отладочный (Permissive)</span>
+                                </label>
+                                <label class="choice-label" for="mode-test">
+                                    <input type="radio" id="mode-test" name="mode" value="test">
+                                    <span>Тестовый (Sandbox)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <div class="choice-list">
+                                <label class="choice-label" for="opt-audit">
+                                    <input type="checkbox" id="opt-audit" name="logging" checked>
+                                    <span>Включить неизменяемое журналирование обращений к KMS</span>
+                                </label>
+                                <label class="choice-label" for="opt-autorevoke">
+                                    <input type="checkbox" id="opt-autorevoke" name="auto_revoke" checked>
+                                    <span>Автоматический отзыв токенов при аномалии маршрута</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="arch-comment">Архитектурное примечание / описание изменения</label>
+                            <textarea id="arch-comment" name="comment" rows="3" maxlength="500" placeholder="Укажите обоснование изменения политик безопасности..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions" style="margin-top: 1rem;">
+                        <button type="submit" class="btn btn-primary">Применить конфигурацию</button>
+                        <button type="reset" class="btn btn-secondary">Сбросить параметры</button>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+
+        <!-- Секция 5: Панель мониторинга телеметрии с анимированной индикацией состояний -->
+        <section id="telemetry" class="sec-components">
+            <h2>5. Панель мониторинга телеметрии защищённого контура</h2>
+            <p>Оперативные показатели криптографических модулей, задержек маршрутизации и аппаратных датчиков узлов KMS.</p>
+
+            <table class="styled-table responsive-table">
+                <caption>Журнал телеметрии подсистем безопасности (актуальный срез)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Время</th>
+                        <th scope="col">Датчик / Метрика узла</th>
+                        <th scope="col">Значение</th>
+                        <th scope="col">Ед. изм.</th>
+                        <th scope="col">Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Время">10:00:01</td>
+                        <td data-label="Датчик / Метрика">Температура криптомодуля HSM-01</td>
+                        <td data-label="Значение">45.2</td>
+                        <td data-label="Ед. изм.">°C</td>
+                        <td data-label="Статус"><span class="status-badge status-normal">Норма</span></td>
+                    </tr>
+                    <tr>
+                        <td data-label="Время">10:00:02</td>
+                        <td data-label="Датчик / Метрика">Задержка mTLS-рукопожатия (Envoy)</td>
+                        <td data-label="Значение">3.4</td>
+                        <td data-label="Ед. изм.">мс</td>
+                        <td data-label="Статус"><span class="status-badge status-normal">Норма</span></td>
+                    </tr>
+                    <tr>
+                        <td data-label="Время">10:00:03</td>
+                        <td data-label="Датчик / Метрика">Остаток TTL сертификата edge-gw-02</td>
+                        <td data-label="Значение">12</td>
+                        <td data-label="Ед. изм.">дн.</td>
+                        <td data-label="Статус"><span class="status-badge status-warn">Предупреждение</span></td>
+                    </tr>
+                    <tr class="row-alarm">
+                        <td data-label="Время">10:00:04</td>
+                        <td data-label="Датчик / Метрика">Температура узла HSM-02 / Неудачные JWT</td>
+                        <td data-label="Значение"><span class="value-changed">87.5</span></td>
+                        <td data-label="Ед. изм.">°C</td>
+                        <td data-label="Статус"><span class="status-badge status-alarm">Тревога</span></td>
+                    </tr>
+                    <tr>
+                        <td data-label="Время">10:00:05</td>
+                        <td data-label="Датчик / Метрика">Остаток срока действия корневого CA</td>
+                        <td data-label="Значение">74</td>
+                        <td data-label="Ед. изм.">дн.</td>
+                        <td data-label="Статус"><span class="status-badge status-normal">Норма</span></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td data-label="Сводка" colspan="4">Обнаружено критических инцидентов (статус «Тревога»):</td>
+                        <td data-label="Результат"><span class="status-badge status-alarm">1 событие</span></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+    </main>
+
+    <aside>
+        <h2>Контроль периметра</h2>
+        <p>
+            Статус криптографического контура: <span class="important">Активен (mTLS Strict)</span>.
+        </p>
+        <p>
+            <strong>Критические правила эксплуатации:</strong>
+        </p>
+        <ul>
+            <li>Ротация корневых сертификатов каждые 90 дней.</li>
+            <li>Запрет нешифрованного HTTP-трафика внутри кластера.</li>
+            <li>Обязательное журналирование всех запросов к KMS.</li>
+        </ul>
+    </aside>
+
+    <footer>
+        <p id="footer-clock"></p>
+        <p>2026 Инженерия сложных программных систем — Лабораторная работа № 7</p>
+        <p>Тема: Обеспечение информационной безопасности сложных систем</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

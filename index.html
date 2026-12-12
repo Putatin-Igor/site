@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой сайт — Главная</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <button type="button" id="theme-toggle" class="btn btn-secondary">Тёмная тема</button>
+        <div id="site-logo">Сайт-визитка</div>
+        <h1>Мой сайт-визитка!</h1>
+        <p>
+            Добро пожаловать на мой сайт-визитку!
+            Здесь можно узнать немного обо мне,
+            моих друзьях, увлечениях и учебной группе.
+        </p>
+    </header>
+
+    <nav aria-label="Основная навигация">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="burger-btn">
+            <span>Навигация по сайту</span>
+            <span class="burger-icon"></span>
+        </label>
+        <ul class="nav-list">
+            <li><a href="index.html" class="active">Главная</a></li>
+            <li><a href="about.html">Обо мне</a></li>
+            <li><a href="friends.html">Друзья</a></li>
+            <li><a href="hobbies.html">Увлечения</a></li>
+            <li><a href="group.html">Группа</a></li>
+            <li><a href="sps.html">Безопасность СПС</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Интерактив на главной</h2>
+            <button type="button" id="greet-button" class="btn">Показать приветствие</button>
+            <img id="slider-image" class="hero-img" src="https://picsum.photos/seed/secarch/600/360" alt="Слайд">
+            <p id="slider-caption"></p>
+            <div class="form-actions">
+                <button type="button" id="slider-prev" class="btn btn-secondary">Назад</button>
+                <button type="button" id="slider-next" class="btn">Вперёд</button>
+            </div>
+            <form id="feedback-form" class="styled-form" novalidate>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="name@example.com">
+                    <span id="email-error" class="error-msg"></span>
+                </div>
+                <div class="form-group">
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" rows="3" placeholder="Минимум 10 символов"></textarea>
+                    <span id="message-error" class="error-msg"></span>
+                </div>
+                <button type="submit" class="btn">Отправить</button>
+            </form>
+        </section>
+        <section>
+            <picture>
+                <source srcset="scrinshot/_93558962_istock-586160412.jpg" media="(min-width: 768px)">
+                <img class="hero-img" src="scrinshot/_93558962_istock-586160412.jpg" alt="Логотип сайта-визитки">
+            </picture>
+            <h2>Навигация по странице</h2>
+            <ul class="page-toc">
+                <li><a href="#section1">Основные разделы</a></li>
+                <li><a href="#subscribe-section">Подписка на новости</a></li>
+                <li><a href="#feedback-section">Обратная связь</a></li>
+                <li><a href="#section2">Контакты</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="section1">Основные разделы</h2>
+            <div class="cards-grid">
+                <article class="card">
+                    <div>
+                        <h3>Обо мне</h3>
+                        <p>Краткая биография, изучаемые языки программирования и инструменты разработки.</p>
+                    </div>
+                    <a href="about.html">Перейти в раздел →</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3>Друзья</h3>
+                        <p>Информация о моих друзьях и наших общих интересах.</p>
+                    </div>
+                    <a href="friends.html">Перейти в раздел →</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3>Увлечения</h3>
+                        <p>Программирование, разработка игр, стратегии и любимые кинотрилогии.</p>
+                    </div>
+                    <a href="hobbies.html">Перейти в раздел →</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3>Группа</h3>
+                        <p>Состав учебной группы ПИЖ-б-0-26-2 и изучаемые дисциплины.</p>
+                    </div>
+                    <a href="group.html">Перейти в раздел →</a>
+                </article>
+
+                <article class="card card-accent">
+                    <div>
+                        <h3>Безопасность СПС</h3>
+                        <p>Архитектура нулевого доверия, защищённая маршрутизация mTLS и управление ключами KMS.</p>
+                    </div>
+                    <a href="sps.html">Открыть раздел СПС →</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Базовый уровень: Форма подписки на новости -->
+        <section id="subscribe-section">
+            <h2>Подписка на обновления сайта</h2>
+            <p>Оставьте электронную почту, чтобы получать уведомления о новых проектах и статьях по ИСПС.</p>
+            <form class="styled-form" action="#" method="post">
+                <fieldset>
+                    <legend>Рассылка новостей</legend>
+                    <div class="inline-subscribe">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="sub-email">Электронная почта <span class="req-mark">*</span></label>
+                            <input type="email" id="sub-email" name="subscriber_email" placeholder="student@ncfu.ru" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Подписаться</button>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+
+        <!-- Средний уровень: Форма обратной связи -->
+        <section id="feedback-section">
+            <h2>Обратная связь</h2>
+            <p>Задайте вопрос по учебным проектам или направьте предложение по сотрудничеству.</p>
+            <form class="styled-form" action="#" method="post">
+                <fieldset>
+                    <legend>Отправка сообщения</legend>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fb-name">Ваше имя <span class="req-mark">*</span></label>
+                            <input type="text" id="fb-name" name="sender_name" minlength="2" maxlength="50" placeholder="Введите имя" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fb-email">Email для ответа <span class="req-mark">*</span></label>
+                            <input type="email" id="fb-email" name="sender_email" placeholder="name@example.com" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="fb-topic">Тема обращения <span class="req-mark">*</span></label>
+                            <select id="fb-topic" name="topic" required>
+                                <option value="">— Выберите тему —</option>
+                                <option value="study">Учебные проекты (ПИЖ-б-0-26-2)</option>
+                                <option value="dev">Разработка на C++ и Frontend</option>
+                                <option value="sps">Информационная безопасность СПС</option>
+                                <option value="other">Другой вопрос</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="fb-message">Текст сообщения <span class="req-mark">*</span></label>
+                            <textarea id="fb-message" name="message" rows="4" minlength="10" maxlength="1000" placeholder="Введите текст сообщения (не менее 10 символов)..." required></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="choice-label" for="fb-consent">
+                                <input type="checkbox" id="fb-consent" name="consent" required>
+                                <span>Согласен на обработку персональных данных <span class="req-mark">*</span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions" style="margin-top: 1rem;">
+                        <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+                        <button type="reset" class="btn btn-secondary">Очистить форму</button>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+
+    <aside>
+        <h2 id="section2">Контакты</h2>
+        <ul>
+            <li><a href="tel:+79881120344">Телефон: +7 (988) 112-03-44</a></li>
+            <li><a href="mailto:putatinnikolaj3@gmail.com">Почта: putatinnikolaj3@gmail.com</a></li>
+        </ul>
+    </aside>
+
+    <footer>
+        <p id="footer-clock"></p>
+        <p>Номер текущей группы: <strong>ПИЖ-б-0-26-2</strong></p>
+        <p>Связь: <a href="tel:+79881120344">+7 (988) 112-03-44</a> | <a href="mailto:putatinnikolaj3@gmail.com">putatinnikolaj3@gmail.com</a></p>
+    </footer>
+    <script src="script.js"></script>
+
+</body>
+</html>

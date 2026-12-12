@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <button type="button" id="theme-toggle" class="btn btn-secondary">Тёмная тема</button>
+        <div id="site-logo">Сайт-визитка</div>
+        <h1>Обо мне</h1>
+        <p>Студент направления «Программная инженерия» СКФУ</p>
+    </header>
+
+    <nav aria-label="Основная навигация">
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="burger-btn">
+            <span>Навигация по сайту</span>
+            <span class="burger-icon"></span>
+        </label>
+        <ul class="nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html" class="active">Обо мне</a></li>
+            <li><a href="friends.html">Друзья</a></li>
+            <li><a href="hobbies.html">Увлечения</a></li>
+            <li><a href="group.html">Группа</a></li>
+            <li><a href="sps.html">Безопасность СПС</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Навигация по странице</h2>
+            <ul class="page-toc">
+                <li><a href="#section1">Биография</a></li>
+                <li><a href="#section2">Таблица навыков</a></li>
+                <li><a href="#section3">Описание навыков</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="section1">Биография</h2>
+            <div class="profile-bio">
+                <div class="col-text">
+                    <p>
+                        Меня зовут <strong>Путятин Игорь</strong>. Я студент СКФУ (группа <strong>ПИЖ-б-0-26-2</strong>)
+                        и изучаю программирование. Мне интересно узнавать новое
+                        и развивать свои навыки в области информационных технологий.
+                    </p>
+                    <p>
+                        В свободное время я занимаюсь своими увлечениями,
+                        общаюсь с друзьями и работаю над учебными проектами.
+                    </p>
+                </div>
+                <figure class="col-media profile-avatar">
+                    <img src="scrinshot/301a70b1e00491eea55459cfaa4cfb42.jpg" alt="Моя аватарка">
+                    <figcaption>Путятин Игорь</figcaption>
+                </figure>
+            </div>
+        </section>
+        <button type="button" id="details-button" class="btn btn-secondary">Скрыть подробности</button>
+        <div id="details"><p>Дополнительные сведения о биографии и учебных проектах.</p></div>
+        <section>
+            <h2 id="section2">Матрица профессиональных навыков</h2>
+            <div class="table-controls">
+                <div class="table-controls-group">
+                    <label for="skill-filter">Фильтр по уровню:</label>
+                    <select id="skill-filter" name="skill_filter">
+                        <option value="all" selected>Все навыки</option>
+                        <option value="confident">Уверенный</option>
+                        <option value="base">Базовый</option>
+                    </select>
+                </div>
+                <div class="table-controls-group">
+                    <label for="skill-sort">Сортировка:</label>
+                    <select id="skill-sort" name="skill_sort">
+                        <option value="year" selected>По году освоения</option>
+                        <option value="name">По алфавиту</option>
+                    </select>
+                </div>
+            </div>
+
+            <table class="styled-table responsive-table">
+                <caption>Перечень освоенных технологий и инструментов разработки</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Навык / Технология</th>
+                        <th scope="col">Уровень владения</th>
+                        <th scope="col">Год освоения</th>
+                        <th scope="col">Ключевые компетенции</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Навык">C++ и алгоритмы</td>
+                        <td data-label="Уровень"><span class="status-badge status-normal">Уверенный</span></td>
+                        <td data-label="Год освоения">2025</td>
+                        <td data-label="Компетенции">Работа с массивами, структурами данных, ООП</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Навык">HTML5 и семантическая вёрстка</td>
+                        <td data-label="Уровень"><span class="status-badge status-normal">Уверенный</span></td>
+                        <td data-label="Год освоения">2026</td>
+                        <td data-label="Компетенции">Структура документа, формы с валидацией, доступные таблицы</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Навык">CSS3 (Flexbox, Grid, RWD)</td>
+                        <td data-label="Уровень"><span class="status-badge status-normal">Уверенный</span></td>
+                        <td data-label="Год освоения">2026</td>
+                        <td data-label="Компетенции">Адаптивные сетки, медиазапросы, кастомная стилизация форм</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Навык">Git, <a href="https://github.com/Putatin-Igor" target="_blank" rel="noopener">GitHub</a> и GitFlic</td>
+                        <td data-label="Уровень"><span class="status-badge status-warn">Базовый+</span></td>
+                        <td data-label="Год освоения">2026</td>
+                        <td data-label="Компетенции">Ведение репозиториев, ветвление, коммиты, CI/CD-основы</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td data-label="Итого" colspan="3">Всего подтверждённых направлений в портфолио:</td>
+                        <td data-label="Количество">4 ключевых стека</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+    </main>
+
+    <aside>
+        <h2 id="section3">Описание навыков</h2>
+        <dl>
+            <dt>C++</dt>
+            <dd>Язык программирования, который я изучаю в университете.</dd>
+
+            <dt>HTML / CSS</dt>
+            <dd>Технологии разметки и стилизации адаптивных веб-интерфейсов.</dd>
+
+            <dt>Git</dt>
+            <dd>Система контроля версий для работы с программными проектами.</dd>
+        </dl>
+    </aside>
+
+    <footer>
+        <p id="footer-clock"></p>
+        <p><a href="index.html">Вернуться на главную страницу</a></p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
