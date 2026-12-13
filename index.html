@@ -41,10 +41,14 @@
         <section>
             <h2>Интерактив на главной</h2>
             <button type="button" id="greet-button" class="btn">Показать приветствие</button>
-            <img id="slider-image" class="hero-img" src="scrinshot/979-600x360.jpg" alt="Слайд">
+            <div id="slider-images">
+                <img class="hero-img slide-item" src="scrinshot/slide-1.jpeg" alt="Рабочее место разработчика">
+                <img class="hero-img slide-item hidden" src="scrinshot/slide-2.jpeg" alt="Архитектура информационной безопасности">
+                <img class="hero-img slide-item hidden" src="scrinshot/slide-3.jpeg" alt="Современный дата-центр">
+            </div>
             <div class="form-actions">
                 <button type="button" id="slider-prev" class="btn btn-secondary">Назад</button>
-                <button type="button" id="slider-next" class="btn">Вперёд</button>
+                    <button type="button" id="slider-next" class="btn">Вперёд</button>
             </div>
             <form id="feedback-form" class="styled-form" novalidate>
                 <div class="form-group">

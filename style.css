@@ -354,7 +354,7 @@ dd { margin: 0 0 6px 14px; }
 .btn-secondary::after {
     content: none;
 }
-#slider-caption { display: none; }
+
 .btn-secondary.active { background: linear-gradient(to right, #667eea, #764ba2); }
 
 /* 6. ИНТЕРАКТИВНЫЕ СОСТОЯНИЯ (JS), ТЁМНАЯ ТЕМА И СКРОЛЛ */
