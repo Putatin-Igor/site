@@ -51,18 +51,20 @@ if (greetButton) {
 }
 
 const slides = [
-    'https://picsum.photos/seed/secarch/600/360',
-    'https://picsum.photos/seed/mesh/600/360',
-    'https://picsum.photos/seed/vault/600/360'
+    { src: 'https://picsum.photos/seed/secarch/600/360', caption: 'Архитектура нулевого доверия (Zero Trust)' },
+    { src: 'https://picsum.photos/seed/mesh/600/360', caption: 'Межсервисная маршрутизация Envoy и Istio' },
+    { src: 'https://picsum.photos/seed/vault/600/360', caption: 'Управление ключами и секретами в HashiCorp Vault' }
 ];
 const sliderImage = document.querySelector('#slider-image');
+const sliderCaption = document.querySelector('#slider-caption');
 const sliderPrev = document.querySelector('#slider-prev');
 const sliderNext = document.querySelector('#slider-next');
 let slideIndex = 0;
 
 function renderSlide() {
-    if (sliderImage) {
-        sliderImage.src = slides[slideIndex];
+    if (sliderImage && sliderCaption) {
+        sliderImage.src = slides[slideIndex].src;
+        sliderCaption.textContent = slides[slideIndex].caption;
     }
 }
 
